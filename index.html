@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varad Yergole — Applied AI Engineer</title>
+    <meta name="description" content="Varad Yergole — Applied AI Engineer. Industrial RAG, Agentic Systems, Enterprise AI. IIT Hyderabad. Based in Tokyo.">
+    <meta property="og:title" content="Varad Yergole — Applied AI Engineer">
+    <meta property="og:description" content="Industrial RAG · Agentic Systems · Enterprise AI">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#f6f4f0;--bg-card:#ffffff;--bg-nav:rgba(246,244,240,.85);--text:#1a1a1f;--text-mid:#4a4854;--text-light:#8a8694;--gold:#b08d4f;--gold-dim:rgba(176,141,79,.1);--gold-border:rgba(176,141,79,.2);--line:rgba(0,0,0,.07);--progress:#2c2c2c;--serif:'Libre Baskerville',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace}
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased}
+        a{color:var(--gold);text-decoration:none;transition:opacity .2s}
+        a:hover{opacity:.7}
+        nav{position:fixed;top:0;width:100%;z-index:100;padding:1rem 2.5rem;backdrop-filter:blur(20px);background:var(--bg-nav);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+        .nav-name{font-family:var(--serif);font-size:.95rem;font-weight:700;color:var(--text);letter-spacing:.5px}
+        .nav-links{display:flex;gap:2rem;list-style:none}
+        .nav-links a{font-size:.75rem;color:var(--text-light);letter-spacing:1px;text-transform:uppercase;font-weight:500;transition:color .2s}
+        .nav-links a:hover{color:var(--text);opacity:1}
+        .progress-bar{position:fixed;top:0;left:0;height:3px;width:0%;background:var(--progress);z-index:200;border-radius:0 2px 2px 0}
+        .wrap{max-width:680px;margin:0 auto;padding:0 2rem}
+        .hero{padding:9rem 0 4rem;display:grid;grid-template-columns:1fr 200px;gap:3rem;align-items:center}
+        .hero-label{font-family:var(--mono);font-size:.68rem;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:.8rem;opacity:0;animation:up .6s ease forwards .1s}
+        .hero h1{font-family:var(--serif);font-size:clamp(2.4rem,5.5vw,3.6rem);font-weight:700;line-height:1.15;margin-bottom:1rem;opacity:0;animation:up .6s ease forwards .2s}
+        .hero-sub{font-size:.88rem;color:var(--text-mid);line-height:1.6;opacity:0;animation:up .6s ease forwards .35s}
+        .hero-sub strong{color:var(--text);font-weight:600}
+        .quote{margin-top:1.5rem;padding-left:1rem;border-left:2px solid var(--gold-border);opacity:0;animation:up .6s ease forwards .5s}
+        .quote p{font-family:var(--serif);font-size:.82rem;font-style:italic;color:var(--text-light);line-height:1.5}
+        .quote cite{font-family:var(--mono);font-size:.62rem;color:var(--gold);font-style:normal;letter-spacing:.5px}
+        .photo-frame{width:200px;height:250px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg-card);box-shadow:0 8px 30px rgba(0,0,0,.06);opacity:0;animation:up .6s ease forwards .45s}
+        .photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center top}
+        .sep{border:none;border-top:1px solid var(--line);margin:3.5rem 0}
+        .sec-label{font-family:var(--mono);font-size:.62rem;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:2rem}
+        .timeline{position:relative;padding-left:2.8rem}
+        .timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:linear-gradient(to bottom,var(--gold),var(--line) 40%,var(--line) 60%,var(--gold))}
+        .tl-item{position:relative;margin-bottom:2.8rem}
+        .tl-item:last-child{margin-bottom:0}
+        .tl-item::before{content:'';position:absolute;left:-2.8rem;top:6px;width:15px;height:15px;border-radius:50%;border:2px solid var(--gold);background:var(--bg);z-index:1}
+        .tl-item.now::before{background:var(--gold);box-shadow:0 0 0 4px var(--gold-dim)}
+        .tl-date{font-family:var(--mono);font-size:.68rem;color:var(--gold);letter-spacing:1px;margin-bottom:.3rem;font-weight:500}
+        .tl-title{font-family:var(--serif);font-size:1.1rem;font-weight:700;margin-bottom:.25rem;line-height:1.3}
+        .tl-place{font-size:.82rem;color:var(--text-mid);margin-bottom:.6rem}
+        .tl-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+        .tag{font-family:var(--mono);font-size:.62rem;padding:.25rem .7rem;border-radius:4px;background:var(--gold-dim);color:var(--gold);border:1px solid var(--gold-border);font-weight:500;letter-spacing:.3px}
+        .keywords{display:flex;flex-wrap:wrap;gap:.6rem}
+        .kw{font-family:var(--sans);font-size:.82rem;font-weight:500;color:var(--text);padding:.5rem 1.1rem;border-radius:6px;background:var(--bg-card);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.03);transition:all .25s}
+        .kw:hover{border-color:var(--gold-border);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+        .beyond-items{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+        .b-item{text-align:center;padding:1.2rem .8rem;background:var(--bg-card);border:1px solid var(--line);border-radius:8px;transition:transform .2s}
+        .b-item:hover{transform:translateY(-2px)}
+        .b-ico{font-size:1.5rem;margin-bottom:.4rem}
+        .b-item span{font-size:.75rem;color:var(--text-mid);font-weight:500}
+        .links-row{display:flex;gap:.8rem;flex-wrap:wrap}
+        .lk{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:6px;background:var(--bg-card);border:1px solid var(--line);font-size:.78rem;color:var(--text-mid);font-weight:500;transition:all .25s;box-shadow:0 2px 8px rgba(0,0,0,.03)}
+        .lk:hover{border-color:var(--gold);color:var(--text);transform:translateY(-1px);opacity:1}
+        .lk .i{font-size:.95rem}
+        footer{text-align:center;padding:3rem 2rem 2rem;font-family:var(--mono);font-size:.65rem;color:var(--text-light);letter-spacing:.5px}
+        @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+        .reveal{opacity:0;transform:translateY(25px);transition:opacity .5s ease,transform .5s ease}
+        .reveal.vis{opacity:1;transform:translateY(0)}
+        @media(max-width:640px){
+            .hero{grid-template-columns:1fr;text-align:center}
+            .photo-frame{width:160px;height:200px;margin:0 auto;order:-1}
+            .beyond-items{grid-template-columns:repeat(2,1fr)}
+            .wrap{padding:0 1.4rem}
+            .nav-links{gap:1.2rem}
+            .nav-links a{font-size:.68rem}
+            nav{padding:1rem 1.4rem}
+            .quote{margin-left:auto;margin-right:auto;max-width:320px}
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+    <span class="nav-name">Varad Yergole</span>
+    <ul class="nav-links">
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#beyond">Beyond</a></li>
+        <li><a href="#connect">Connect</a></li>
+    </ul>
+</nav>
+
+<div class="wrap">
+
+    <section class="hero">
+        <div>
+            <div class="hero-label">Applied AI Engineer</div>
+            <h1>Varad</h1>
+            <p class="hero-sub">
+                Building <strong>agentic RAG systems</strong> for industrial infrastructure
+                and healthcare — where precision isn't optional.
+            </p>
+            <div class="quote">
+                <p>"I don't have dreams. I have goals."</p>
+                <cite>— Harvey Specter</cite>
+            </div>
+        </div>
+        <div class="photo-frame">
+            <img src="PFP-1.jpg" alt="Varad Yergole">
+        </div>
+    </section>
+
+    <hr class="sep">
+
+    <section id="journey" class="reveal">
+        <div class="sec-label">The Journey So Far</div>
+        <div class="timeline">
+            <div class="tl-item now">
+                <div class="tl-date">Aug 2024 — Present</div>
+                <div class="tl-title">Applied AI Engineer · Tokyo, Japan</div>
+                <div class="tl-place">Industrial AI for DCS/SCADA systems at LNG terminals</div>
+                <div class="tl-tags">
+                    <span class="tag">Industrial RAG</span>
+                    <span class="tag">Agentic Systems</span>
+                    <span class="tag">LangGraph</span>
+                    <span class="tag">Azure AI Search</span>
+                </div>
+            </div>
+            <div class="tl-item now">
+                <div class="tl-date">Mar 2026 — Present</div>
+                <div class="tl-title">Co-founder & CTO · BrahmaRx AI</div>
+                <div class="tl-place">India's first AI-native Clinical Research Organization</div>
+                <div class="tl-tags">
+                    <span class="tag">Healthcare AI</span>
+                    <span class="tag">Vernacular Voice</span>
+                    <span class="tag">FHIR / ABDM</span>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">Jun 2023 — May 2024</div>
+                <div class="tl-title">Software Engineering Intern · Fletch Technologies</div>
+                <div class="tl-place">US-based insurance technology startup</div>
+                <div class="tl-tags">
+                    <span class="tag">Full-Stack</span>
+                    <span class="tag">Insurance Tech</span>
+                    <span class="tag">Product Engineering</span>
+                </div>
+            </div>
+            <div class="tl-item">
+                <div class="tl-date">2020 — 2024</div>
+                <div class="tl-title">B.Tech · IIT Hyderabad</div>
+                <div class="tl-place">Chemical Engineering</div>
+                <div class="tl-tags">
+                    <span class="tag">Foundation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr class="sep">
+
+    <section class="reveal">
+        <div class="sec-label">What I Work With</div>
+        <div class="keywords">
+            <span class="kw">Industrial RAG</span>
+            <span class="kw">Agentic Architectures</span>
+            <span class="kw">Enterprise Data Pipelines</span>
+            <span class="kw">Predictive Modelling</span>
+            <span class="kw">MLOps</span>
+            <span class="kw">Hybrid Retrieval Systems</span>
+            <span class="kw">Decision Intelligence</span>
+            <span class="kw">Knowledge Graphs</span>
+            <span class="kw">Intelligent Automation</span>
+            <span class="kw">Cloud Architecture</span>
+        </div>
+    </section>
+
+    <hr class="sep">
+
+    <section id="beyond" class="reveal">
+        <div class="sec-label">When I Log Off</div>
+        <div class="beyond-items">
+            <div class="b-item"><div class="b-ico">♟️</div><span>Chess</span></div>
+            <div class="b-item"><div class="b-ico">🏏</div><span>Sports</span></div>
+            <div class="b-item"><div class="b-ico">🍳</div><span>Cooking</span></div>
+            <div class="b-item"><div class="b-ico">🗾</div><span>Exploring</span></div>
+        </div>
+    </section>
+
+    <hr class="sep">
+
+    <section id="connect" class="reveal">
+        <div class="sec-label">Find Me</div>
+        <div class="links-row">
+            <a href="https://github.com/V4R4D" target="_blank" class="lk"><span class="i">⟨/⟩</span>GitHub</a>
+            <a href="https://in.linkedin.com/in/varad-yergole-80635b239" target="_blank" class="lk"><span class="i">in</span>LinkedIn</a>
+            <a href="https://www.chess.com/member/varady010" target="_blank" class="lk"><span class="i">♟</span>Chess.com</a>
+            <a href="mailto:varad2686@gmail.com" class="lk"><span class="i">✉</span>Email</a>
+        </div>
+    </section>
+
+</div>
+
+<footer>&copy; 2026 Varad Yergole</footer>
+
+<script>
+window.addEventListener('scroll', function() {
+    var s = document.documentElement.scrollTop || document.body.scrollTop;
+    var h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('progressBar').style.width = (s / h) * 100 + '%';
+});
+var obs = new IntersectionObserver(function(es) {
+    es.forEach(function(e) { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
+</script>
+
+</body>
+</html>
